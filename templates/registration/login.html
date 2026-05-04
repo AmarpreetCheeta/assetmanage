@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="login-page">
+  <form class="login-panel" method="post">
+    {% csrf_token %}
+    <h1>Asset Management</h1>
+    <p>Sign in with your company account.</p>
+    {{ form.as_p }}
+    <button class="button primary" type="submit">Login</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block subtitle %}Company setup and master data.{% endblock %}
+{% block content %}
+<div class="tabs">
+  <a href="{% url 'references' 'categories' %}">Categories</a>
+  <a href="{% url 'references' 'locations' %}">Locations</a>
+  <a href="{% url 'references' 'departments' %}">Departments</a>
+  <a href="{% url 'references' 'vendors' %}">Vendors</a>
+  <a href="{% url 'references' 'custom-fields' %}">Custom Fields</a>
+</div>
+<section class="split">
+  <div class="panel">
+    <h2>{{ title }}</h2>
+    <table>
+      <thead><tr><th>Name</th><th>Updated</th><th></th></tr></thead>
+      <tbody>
+      {% for item in items %}
+        <tr><td>{{ item }}</td><td>{{ item.updated_at }}</td><td><a href="{% url 'reference_update' kind item.pk %}">Edit</a></td></tr>
+      {% empty %}
+        <tr><td colspan="3">No records.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <form class="panel form-grid" method="post" action="{% url 'reference_create' kind %}">
+    {% csrf_token %}
+    <h2>Add New</h2>
+    {{ form.as_p }}
+    <button class="button primary" type="submit">Save</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Users{% endblock %}
+{% block subtitle %}Manage company users and roles.{% endblock %}
+{% block content %}
+<div class="actions"><a class="button primary" href="{% url 'user_create' %}">New User</a></div>
+<div class="panel">
+  <table>
+    <thead><tr><th>Username</th><th>Name</th><th>Email</th><th>Company</th><th>Role</th><th>Active</th><th></th></tr></thead>
+    <tbody>
+    {% for app_user in users %}
+      <tr>
+        <td>{{ app_user.username }}</td>
+        <td>{{ app_user.get_full_name }}</td>
+        <td>{{ app_user.email }}</td>
+        <td>{{ app_user.profile.company|default:"" }}</td>
+        <td>{{ app_user.profile.get_role_display|default:"Superuser" }}</td>
+        <td>{{ app_user.is_active }}</td>
+        <td><a href="{% url 'user_update' app_user.pk %}">Edit</a></td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="7">No users.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

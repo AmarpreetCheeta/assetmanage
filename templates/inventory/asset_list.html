@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load inventory_extras %}
+{% block title %}Assets{% endblock %}
+{% block content %}
+<div class="actions">
+  <form class="filters" method="get">
+    <input type="search" name="q" value="{{ request.GET.q }}" placeholder="Search tag, name, serial">
+    <select name="status">
+      <option value="">Any status</option>
+      {% for value,label in statuses %}
+        <option value="{{ value }}" {% if request.GET.status == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <button class="button" type="submit">Filter</button>
+  </form>
+  <a class="button primary" href="{% url 'asset_create' %}">New Asset</a>
+</div>
+<div class="panel">
+  <table>
+    <thead>
+      <tr>
+        <th>Tag</th><th>Name</th><th>Category</th><th>Status</th><th>Location</th><th>Assigned To</th>
+        {% for field in custom_fields %}<th>{{ field.name }}</th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for asset in assets %}
+      <tr>
+        <td><a href="{{ asset.get_absolute_url }}">{{ asset.asset_tag }}</a></td>
+        <td>{{ asset.name }}</td>
+        <td>{{ asset.category }}</td>
+        <td><span class="pill">{{ asset.get_status_display }}</span></td>
+        <td>{{ asset.location|default:"" }}</td>
+        <td>{{ asset.assigned_to }}</td>
+        {% for field in custom_fields %}<td>{{ asset|custom_value:field }}</td>{% endfor %}
+      </tr>
+      {% empty %}
+      <tr><td colspan="8">No assets found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asset Management</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">AM</span>
+      <div>
+        <strong>Assets</strong>
+        <small>{{ current_company|default:"All Companies" }}</small>
+      </div>
+    </div>
+    <nav>
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+      <a href="{% url 'asset_list' %}">Assets</a>
+      <a href="{% url 'assignments' %}">Assignments</a>
+      <a href="{% url 'maintenance' %}">Maintenance</a>
+      <a href="{% url 'audits' %}">Audits</a>
+      <a href="{% url 'reports' %}">Reports</a>
+      <a href="{% url 'references' 'categories' %}">Setup</a>
+      <a href="{% url 'users' %}">Users</a>
+    </nav>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1>{% block title %}Asset Management{% endblock %}</h1>
+        <p>{% block subtitle %}Company-scoped tracking for equipment, IT, fleet, tools, and facilities.{% endblock %}</p>
+      </div>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button class="button ghost" type="submit">Logout</button>
+      </form>
+    </header>
+    {% for message in messages %}
+      <div class="notice">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

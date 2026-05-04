@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="split">
+  <form class="panel form-grid" method="post">
+    {% csrf_token %}
+    <h2>Add {{ title }}</h2>
+    {{ form.as_p }}
+    <button class="button primary" type="submit">Save</button>
+  </form>
+  <div class="panel">
+    <h2>History</h2>
+    <table>
+      <thead><tr><th>Asset</th><th>Summary</th><th>Status/Date</th></tr></thead>
+      <tbody>
+      {% for item in items %}
+        <tr>
+          <td>{{ item.asset }}</td>
+          <td>{{ item.summary }}</td>
+          <td>{{ item.state }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="3">No records.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

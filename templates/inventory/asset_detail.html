@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load inventory_extras %}
+{% block title %}{{ asset.asset_tag }}{% endblock %}
+{% block subtitle %}{{ asset.name }}{% endblock %}
+{% block content %}
+<div class="actions"><a class="button primary" href="{% url 'asset_update' asset.pk %}">Edit Asset</a></div>
+<section class="split">
+  <div class="panel">
+    <h2>Asset Details</h2>
+    <dl class="details">
+      <dt>Status</dt><dd>{{ asset.get_status_display }}</dd>
+      <dt>Category</dt><dd>{{ asset.category }}</dd>
+      <dt>Location</dt><dd>{{ asset.location|default:"" }}</dd>
+      <dt>Department</dt><dd>{{ asset.department|default:"" }}</dd>
+      <dt>Vendor</dt><dd>{{ asset.vendor|default:"" }}</dd>
+      <dt>Purchase Cost</dt><dd>{{ asset.purchase_cost|default:"" }}</dd>
+      <dt>Book Value</dt><dd>{{ asset.book_value|default:"" }}</dd>
+      {% for field in custom_fields %}
+        <dt>{{ field.name }}</dt><dd>{{ asset|custom_value:field }}</dd>
+      {% endfor %}
+    </dl>
+  </div>
+  <div class="panel">
+    <h2>Maintenance</h2>
+    {% for ticket in tickets %}
+      <p><strong>{{ ticket.title }}</strong><br>{{ ticket.get_status_display }} {{ ticket.scheduled_date|default:"" }}</p>
+    {% empty %}<p>No tickets.</p>{% endfor %}
+  </div>
+</section>
+<section class="panel">
+  <h2>Audit Trail</h2>
+  <table>
+    <thead><tr><th>When</th><th>Action</th><th>User</th><th>Notes</th></tr></thead>
+    <tbody>
+      {% for audit in audits %}
+        <tr><td>{{ audit.created_at }}</td><td>{{ audit.action }}</td><td>{{ audit.performed_by|default:"" }}</td><td>{{ audit.notes }}</td></tr>
+      {% empty %}
+        <tr><td colspan="4">No audit records.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
